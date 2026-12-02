@@ -24,7 +24,12 @@ android {
     ).all { !it.isNullOrBlank() }
 
     defaultConfig {
-        applicationId = "io.github.suriyadi15.qrishook"
+        // Build rakitstudio: namespace (paket kode) sengaja TETAP milik upstream
+        // supaya diff terhadap source aslinya tetap kecil dan bisa diperiksa,
+        // tapi applicationId dipisah — ini identitas app di Android. Dengan ID
+        // sendiri, app ini dan versi upstream bisa hidup berdampingan di satu
+        // perangkat, dan update tidak pernah saling menimpa.
+        applicationId = "id.rakitstudio.qrisrelay"
         minSdk = 26
         targetSdk = 36
         versionCode = ciVersionCode ?: 1
